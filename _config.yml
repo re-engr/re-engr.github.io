@@ -3,7 +3,7 @@
 #
 encoding: UTF-8
 
-production_url: "http://re-engr.ru" # the base hostname & protocol for your site
+production_url: "https://re-engr.ru" # the base hostname & protocol for your site
   
 # Name of your site (displayed in the header)
 name: Реверс-инжиниринг?.. Это просто!
@@ -47,7 +47,7 @@ google_analytics: UA-146470395-1
 
 # Your website URL (e.g. http://barryclark.github.io or http://www.barryclark.co)
 # Used for Sitemap.xml and your RSS feed
-url:
+url: "https://re-engr.ru"
 
 # If you're hosting your site at a Project repository on GitHub pages
 # (http://yourusername.github.io/repository-name)
