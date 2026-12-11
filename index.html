@@ -1,18 +1,42 @@
 ---
 layout: default
 ---
-
-<div class="posts">
-  {% for post in site.posts %}
-    <article class="post">
-
-      <h2><a href="{{ site.baseurl }}{{ post.url }}">{{ post.title }}</a></h2>
-
-      <div class="entry">
-        {{ post.excerpt }}
-      </div>
-
-      <a href="{{ site.baseurl }}{{ post.url }}" class="read-more">Далее..</a>
-    </article>
-  {% endfor %}
+<div class="journal">
+  <aside class="journal-sidebar" aria-label="Разделы блога">
+    <div class="topic-filters" id="topic-filters" hidden>
+      <button type="button" data-topic="" aria-pressed="true">Все записи</button>
+    </div>
+  </aside>
+  <section class="journal-content" aria-labelledby="journal-title">
+    <div class="journal-heading">
+      <h1 id="journal-title">Последние записи</h1>
+    </div>
+    <p id="journal-count" class="journal-count" aria-live="polite">{{ site.posts.size }} публикаций</p>
+    <div class="posts journal-posts">
+    {% for post in site.posts %}
+      {% capture topic %}{% include journal-topic.html post=post %}{% endcapture %}
+      {% assign topic = topic | strip %}
+      {% assign image = '' %}
+      {% if post.content contains '<img ' %}
+        {% assign first_image = post.content | split: '<img ' | slice: 1 | first | split: '>' | first %}
+        {% if first_image contains 'src="' %}
+          {% assign image = first_image | split: 'src="' | last | split: '"' | first %}
+        {% endif %}
+      {% endif %}
+      <article class="post journal-card" data-topic="{{ topic | escape }}" data-search="{{ post.title | escape }} {{ post.url | escape }} {{ post.content | strip_html | normalize_whitespace | escape }}">
+        {% if image != '' %}
+          <a class="journal-thumb" href="{{ site.baseurl }}{{ post.url }}" tabindex="-1" aria-hidden="true"><img src="{{ image | escape }}" alt="" loading="lazy"></a>
+        {% endif %}
+        <div class="journal-card-body">
+          <div class="journal-meta"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%d.%m.%Y' }}</time> <span>·</span> <span>{{ topic | escape }}</span></div>
+          <h2><a href="{{ site.baseurl }}{{ post.url }}">{{ post.title }}</a></h2>
+          <p>{{ post.excerpt | strip_html | normalize_whitespace | truncate: 220 | escape }}</p>
+          <a href="{{ site.baseurl }}{{ post.url }}" class="read-more">Читать статью →</a>
+        </div>
+      </article>
+    {% endfor %}
+    </div>
+    <div id="journal-pagination" class="journal-pagination" role="navigation" aria-label="Страницы публикаций" hidden></div>
+    <p id="journal-empty" hidden>Ничего не найдено. Попробуйте изменить запрос или раздел.</p>
+  </section>
 </div>

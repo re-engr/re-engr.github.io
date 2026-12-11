@@ -1,0 +1,9 @@
+{%- if include.post.section and include.post.section != '' -%}
+  {{- include.post.section | strip -}}
+{%- else -%}
+  {%- assign journal_slug = include.post.slug | default: include.post.url -%}
+  {%- if journal_slug contains 'zigbee' or journal_slug contains 'aqara' or journal_slug contains 'zr2a' or journal_slug contains 'jn5169' -%}ZigBee и умный дом
+  {%- elsif journal_slug contains 'scania' or journal_slug contains 'repair_i2c' -%}Автоэлектроника
+  {%- else -%}Промэлектроника
+  {%- endif -%}
+{%- endif -%}

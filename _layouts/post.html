@@ -1,17 +1,13 @@
 ---
 layout: default
 ---
-
-<article class="post">
-  <h2>{{ page.title }}</h2>
-
-  <div class="entry">
-    {{ content }}
-  </div>
-
-  <div class="date" style="text-align: right;">
-    {{ page.date | date: "%e.%m.%Y" }}
-  </div>
-
+<article class="post article-page">
+  <a class="back-link" href="{{ site.baseurl }}/?return=1">← Все записи</a>
+  {% capture topic %}{% include journal-topic.html post=page %}{% endcapture %}
+  <header class="article-header">
+    <div class="journal-meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%d.%m.%Y" }}</time> · {{ topic | strip | escape }}</div>
+    <h1>{{ page.title }}</h1>
+  </header>
+  <div class="entry">{{ content }}</div>
   {% include disqus.html %}
 </article>

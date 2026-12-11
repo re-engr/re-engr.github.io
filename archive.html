@@ -1,0 +1,14 @@
+---
+layout: page
+title: Архив
+permalink: /archive/
+---
+{% assign years = site.posts | group_by_exp: 'post', "post.date | date: '%Y'" %}
+{% for year in years %}
+<h2>{{ year.name }}</h2>
+<ul class="archive-list">
+{% for post in year.items %}
+<li><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%d.%m' }}</time> <a href="{{ site.baseurl }}{{ post.url }}">{{ post.title }}</a></li>
+{% endfor %}
+</ul>
+{% endfor %}

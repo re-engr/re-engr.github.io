@@ -3,6 +3,9 @@ layout: default
 ---
 
 <article class="page">
+  {% if page.url == '/about/' %}
+  <a class="back-link" href="{{ site.baseurl }}/?return=1">← Все записи</a>
+  {% endif %}
 
   <h2>{{ page.title }}</h2>
 
