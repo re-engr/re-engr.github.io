@@ -1,6 +1,8 @@
 ---
 layout: post
 title: Aqara relay (LLKZMK11LM). Схема платы с реле.
+description: "Восстановление схемы силовой платы Aqara LLKZMK11LM. Исследование цепей питания, измерительной части PL7211, сканы PCB, Gerber-файлы и BOM."
+image: /images/aqara-relay-part2/relay_fon_ii.png
 ---
 ![_config.yml]({{ site.baseurl }}/images/aqara-relay-part2/relay_fon_ii.png) 
 Продолжение исследования устройства Aqara реле... 

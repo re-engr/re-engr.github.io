@@ -1,6 +1,8 @@
 ---
 layout: post
 title: Ремонт Mitsubishi MDS-DH-CV-300
+description: "Ремонт Mitsubishi MDS-DH-CV-300 с кодом E (ошибка памяти или АЦП). Диагностика TMS320F240, температурный сбой FLASH, чтение и запись прошивки через JTAG."
+image: /images/mitsubishi_mds_dh_cv_300/logo_MDS_DH_CV_300.jpg
 ---
 ![_config.yml]({{ site.baseurl }}/images/mitsubishi_mds_dh_cv_300/logo_MDS_DH_CV_300.jpg)
 

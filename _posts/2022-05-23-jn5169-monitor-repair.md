@@ -1,6 +1,8 @@
 ---
 layout: post
 title: Программное восстановление ZigBee устройств Aqara/Xiaomi
+description: "Восстановление ZigBee устройств Aqara и Xiaomi после программного сбоя. Работа с JN5169-monitor, очистка PDM, EEPROM и восстановление Magic Number."
+image: /images/jn5169-monitor-repair/jn5169-mon-rep-logo.png
 ---
 ![_config.yml]({{ site.baseurl }}/images/jn5169-monitor-repair/jn5169-mon-rep-logo.png)  
 Замечено, что некоторые устройства (роутеры) подвержены программному сбою. Перезагрузка или удерживание кнопки для входа/выхода из сети проблемы не решает. Признаками программного сбоя могут быть:

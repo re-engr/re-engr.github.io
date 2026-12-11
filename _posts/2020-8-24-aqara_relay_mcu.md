@@ -1,6 +1,8 @@
 ---
 layout: post
 title: Aqara relay (LLKZMK11LM). Схема платы с контроллером.
+description: "Реверс-инжиниринг ZigBee реле Aqara LLKZMK11LM. Восстановленная схема платы контроллера, сканы четырёх слоёв PCB, Gerber-файлы и BOM."
+image: /images/aqara-relay-part1/relay_fon.png
 ---
 ![_config.yml]({{ site.baseurl }}/images/aqara-relay-part1/relay_fon.png) 
 Исследуемое устройство состоит из двух плат. Назову их "плата с контроллером" и "плата с реле". Эта статья будет посвящена первой плате. 

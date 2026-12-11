@@ -1,6 +1,8 @@
 ---
 layout: post
 title: Ремонт Mitsubishi MDS-R-V2-4040. MDS-R series Offline Monitor
+description: "Ремонт сервопривода Mitsubishi MDS-R-V2-4040 с ошибками 12 и 53. Исследование EEPROM, Offline Monitor через RS422, команды и дампы памяти."
+image: /images/mitsubishi-mds-r-v2-4040/mitsubishi-mds-r-v2-4040.png
 ---
 ![_config.yml]({{ site.baseurl }}/images/mitsubishi-mds-r-v2-4040/mitsubishi-mds-r-v2-4040.png)
 Сервопривод остановился с ошибками 12-53. 

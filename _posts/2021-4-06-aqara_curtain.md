@@ -1,6 +1,8 @@
 ---
 layout: post
 title: Ремонт электропривода для штор Aqara Intelligent Curtain Motor (ZNCLDJ11LM)
+description: "Программное восстановление электропривода штор Aqara ZNCLDJ11LM при невозможности подключения к ZigBee. Очистка PDM и перепрошивка JN5169."
+image: /images/aqara-curtain-repair/aqara_curtain_logo.jpg
 ---
 ![_config.yml]({{ site.baseurl }}/images/aqara-curtain-repair/aqara_curtain_logo.jpg) 
 Программный ремонт устройства с очисткой PDM и перепрошивкой. 

@@ -1,6 +1,8 @@
 ---
 layout: post
 title: Ремонт WABCO Electronic Level Control (ELC). Scania.
+description: "Восстановление блока WABCO ELC Scania после ошибки калибровки подвески в SDP3. Исследование структуры EEPROM AT93C86 и калибровочных данных."
+image: /images/scania-elc/elc-label.jpg
 ---
 ![_config.yml]({{ site.baseurl }}/images/scania-elc/elc-label.jpg)  
 Из-за некорректно проведенной процедуры калибровки повторная калибровка стала невозможна с помощью имеющихся средств, а именно диагностического оборудования SDP3.

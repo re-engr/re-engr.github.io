@@ -1,6 +1,8 @@
 ---
 layout: post
 title: Альтернативная прошивка для Aqara Window Door Sensor (MCCGQ11LM)
+description: "Альтернативная прошивка датчика Aqara MCCGQ11LM на JN5169. Быстрое переподключение к ZigBee, OnOff binding, OTA и совместимость с Mi Home."
+image: /images/aqara-magnet-custom/aqara_magnet_logo.jpg
 ---
 
 ![_config.yml]({{ site.baseurl }}/images/aqara-magnet-custom/aqara_magnet_logo.jpg) 

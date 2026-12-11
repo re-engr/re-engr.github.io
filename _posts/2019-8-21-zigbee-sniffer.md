@@ -1,6 +1,8 @@
 ---
 layout: post
 title: ZigBee sniffer
+description: "Настройка ZigBee сниффера на CC2531 с использованием CC-Debugger, TiWsPc и Wireshark. Прошивка адаптера, захват и анализ сетевого трафика."
+image: /images/zigbee-shiffer/300px-Cc2531-usb.png
 ---
 
 Для просмотра радиоканала использую CC2531 + Wireshark. Опишу процесс настройки.

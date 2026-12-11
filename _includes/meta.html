@@ -3,17 +3,74 @@
     <meta http-equiv='X-UA-Compatible' content='IE=edge'>
     <meta name='viewport' content='width=device-width, initial-scale=1.0, maximum-scale=1.0'>
 
-    {% if page.excerpt %}
-    <meta name="description" content="{{ page.excerpt| strip_html }}" />
-    <meta property="og:description" content="{{ page.excerpt| strip_html }}" />
-    {% else %}
-    <meta name="description" content="{{ site.description }}">
-    <meta property="og:description" content="{{ site.description }}" />
-		<meta name="yandex-verification" content="05351720f13c97b3" />
+    {% assign seo_description = page.description | default: '' | strip_html | normalize_whitespace | strip %}
+    {% if seo_description == '' %}
+      {% if page.excerpt %}
+        {% assign seo_description = page.excerpt | strip_html | normalize_whitespace | strip | truncate: 160 %}
+      {% endif %}
+      {% if seo_description == '' %}
+        {% assign seo_description = site.description %}
+      {% endif %}
     {% endif %}
+    <meta name="description" content="{{ seo_description | escape }}" />
+    <meta property="og:description" content="{{ seo_description | escape }}" />
+    {% unless page.excerpt %}
+    <meta name="yandex-verification" content="05351720f13c97b3" />
+    {% endunless %}
+    {% unless page.url == '/404.html' %}
+    <link rel="canonical" href="{{ site.production_url }}{{ site.baseurl }}{{ page.url | replace: '/index.html', '/' | escape }}" />
+    {% endunless %}
+
     <meta name="author" content="{{ site.name }}" />
 
-    {% if page.title %}
-    <meta property="og:title" content="{{ page.title }}" />
-    <meta property="twitter:title" content="{{ page.title }}" />
+    {% unless page.url == '/404.html' %}
+    {% assign og_title = page.title | default: site.name | strip %}
+    {% assign og_image = page.image | default: site.avatar %}
+    {% assign og_url = site.production_url | append: site.baseurl | append: page.url | replace: '/index.html', '/' %}
+    {% assign og_image_url = site.production_url | append: site.baseurl | append: og_image %}
+    <meta property="og:title" content="{{ og_title | escape }}" />
+    <meta property="og:url" content="{{ og_url | escape }}" />
+    <meta property="og:image" content="{{ og_image_url | escape }}" />
+    <meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:site_name" content="{{ site.name | escape }}" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="{{ og_title | escape }}" />
+    <meta name="twitter:description" content="{{ seo_description | escape }}" />
+    <meta name="twitter:image" content="{{ og_image_url | escape }}" />
+    {% endunless %}
+
+    {% if page.layout == 'post' %}
+    {% assign seo_author = page.author | default: 're-engr' %}
+    {% assign seo_author_url = site.production_url | append: site.baseurl | append: '/about/' %}
+    {% assign seo_logo = site.production_url | append: site.baseurl | append: site.avatar %}
+    {% assign seo_published = page.date | date_to_xmlschema %}
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": {{ og_title | jsonify }},
+      "description": {{ seo_description | jsonify }},
+      "image": {{ og_image_url | jsonify }},
+      "datePublished": {{ seo_published | jsonify }},
+      "author": {
+        "@type": "Person",
+        "name": {{ seo_author | jsonify }}{% if seo_author == 're-engr' %},
+        "url": {{ seo_author_url | jsonify }}{% endif %}
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": {{ site.name | jsonify }},
+        "logo": {
+          "@type": "ImageObject",
+          "url": {{ seo_logo | jsonify }}
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": {{ og_url | jsonify }}
+      },
+      "inLanguage": "ru-RU"
+    }
+    </script>
     {% endif %}
