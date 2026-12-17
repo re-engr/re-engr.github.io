@@ -21,7 +21,7 @@
     <link rel="canonical" href="{{ site.production_url }}{{ site.baseurl }}{{ page.url | replace: '/index.html', '/' | escape }}" />
     {% endunless %}
 
-    <meta name="author" content="{{ site.name }}" />
+    <meta name="author" content="{{ page.author | default: 're-engr' | escape }}" />
 
     {% unless page.url == '/404.html' %}
     {% assign og_title = page.title | default: site.name | strip %}
